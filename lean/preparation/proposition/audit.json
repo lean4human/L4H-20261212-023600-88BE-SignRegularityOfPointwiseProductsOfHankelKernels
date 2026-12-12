@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either sampling set is empty, the sum set is empty and no admissible positive order sample exists.",
+      "clause": "real-sum-domain",
+      "conclusion": "The common domain also governs the product kernel and makes both factor values available at every sum used by its determinant.",
+      "definitions": "A function on the set of sums can be extended arbitrarily to all reals, and every evaluation uses the sum of an allowed row and column.",
+      "dependencies": "The encoding relies on real addition and set membership. Extension outside the sum set has no effect on any sampled matrix.",
+      "hypotheses": "The common row and column sets govern all sampling for both factor kernels. Their real values enter through evaluation at the sum.",
+      "nonvacuity": "Taking both sets to be the real line admits every finite strictly increasing real sample and exercises the stated domain.",
+      "quantifiers": "Both sampling sets range freely over real subsets, and both real input functions are universally quantified over those choices.",
+      "scope_and_credit": "Definition Two point One supplies the real subsets and Example Eleven supplies the Hankel dependence on the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is excluded and an order whose minors all vanish admits either sign under the weak inequality.",
+      "clause": "positive-orders-and-signs",
+      "conclusion": "The determinant inequality for that order uses the selected sign for every admissible sample, as required by the source.",
+      "definitions": "Definition Two point One requires a sign for each order up to a finite bound. Its all orders form is equivalent to choosing one sign at every positive order.",
+      "dependencies": "Taking the last sign at any positive finite bound gives the corresponding witness, and finitely many per order signs assemble into the source signature.",
+      "hypotheses": "Sign regularity allows either sign at a given order. Each use of the predicate has its own witnesses and there is no common signature requirement.",
+      "nonvacuity": "At order one a constant positive kernel forces the positive sign whenever there is an available row and column.",
+      "quantifiers": "Every positive order has an existential sign chosen before the universal row and column samples at that order.",
+      "scope_and_credit": "The quantifiers come from Definition Two point One and its all orders convention on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated sample points are ruled out by strict monotonicity. A zero determinant is allowed and orders with insufficient points are vacuous.",
+      "clause": "ordered-minors",
+      "conclusion": "The signed value of the determinant is weakly nonnegative. Lean places zero on the left side of the reversed comparison to express the same inequality.",
+      "definitions": "The square matrix has the real kernel evaluated at every sampled row and column pair. Its determinant uses their strict ordering on the finite index type.",
+      "dependencies": "The sign times determinant in Lean matches Equation Three when the kernel is evaluated as a function of the sum.",
+      "hypotheses": "Each sampling map is strictly increasing and takes values in its own set. Relabeling the indices from one based to zero based preserves the order.",
+      "nonvacuity": "On the real line one can take two distinct row points and two distinct column points, and the resulting square matrix has four entries.",
+      "quantifiers": "For each chosen sign the two increasing samples vary independently. All sampled rows and columns must satisfy their respective membership conditions.",
+      "scope_and_credit": "This is the minor test of Definition Two point One, restricted to the Hankel form specified in Example Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses include weak sign regularity with zero minors. They cover finite and infinite domains under the same sampling rule.",
+      "clause": "factor-hypotheses",
+      "conclusion": "When the two hypotheses hold, the target requires the predicate for the product, with a fresh sign available at every order.",
+      "definitions": "A Hankel kernel here depends on the sum of the two arguments. The two predicate applications evaluate their respective functions at that sum.",
+      "dependencies": "The factor hypotheses share the local definition of sign regularity, with its own existential sign scoped inside each application.",
+      "hypotheses": "Both factor hypotheses are present as successive implications. Their signatures can differ and the relevant product sets agree.",
+      "nonvacuity": "Two constant positive functions on nonempty real domains fulfill the hypotheses, and singleton determinants exercise both predicates.",
+      "quantifiers": "For every choice of the two input functions, the statement applies if each independently fulfills its all orders condition.",
+      "scope_and_credit": "The authors explicitly name two sign regular Hankel kernels in the closing paragraph of Example Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same weak inequality and empty sample conventions apply to the product as to each of the factors at every positive order.",
+      "clause": "pointwise-product",
+      "conclusion": "The affirmative proposition asserts sign regularity of the pointwise product with its own sign at each order. A counterexample refutes this proposition.",
+      "definitions": "Pointwise multiplication multiplies the two real values evaluated at the same sum. The resulting function again gives a Hankel kernel.",
+      "dependencies": "The local predicate applied to the product function supplies matrix formation, determinant, and the sign quantifiers.",
+      "hypotheses": "Only the two all orders factor conditions on the common domain are required to state the general closure claim.",
+      "nonvacuity": "Two constant positive factors provide an instance where the product has a strictly positive determinant at order one.",
+      "quantifiers": "The implication ranges over all allowed domains and pairs of inputs and asks for a product sign at every positive order.",
+      "scope_and_credit": "Karp, Vishnyakova and Zhang state the general conjecture and defer its details. The cited matrix result and Khare’s suggestion provide context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33c9d5110c711b07904d93020226520a6abd8872b81c93c99e97fe5ca5547fcf",
+  "repository": "lean4human/L4H-20261212-023600-88BE-SignRegularityOfPointwiseProductsOfHankelKernels",
+  "reviewer_operation": "site-review-JCSt6ZRLQklccV5owEAtKRTV7S3IcUndTu7T8PJ4Mss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The closing paragraph of Example Eleven asks for closure under pointwise multiplication for two sign regular Hankel kernels in general. The five clauses cover its shared real domains, sum dependence, all positive orders and sign witnesses, increasing row and column samples, both factor hypotheses and the product conclusion. The definition and weak inequality come from Definition Two point One and Equation Three. The question about the named gamma ratio earlier in Example Eleven is a separate scope.",
+  "source_digest": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a",
+  "target_id": "proposition"
+}

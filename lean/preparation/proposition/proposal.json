@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X,Y\\subseteq\\mathbb{R}$ and let $F,G:X+Y\\to\\mathbb{R}$, where $X+Y=\\{x+y\\mid x\\in X,\\ y\\in Y\\}$.",
+      "id": "real-sum-domain",
+      "lean_fragment": "  ∀ (X Y : Set ℝ),\n    let signRegular : (ℝ → ℝ) → Prop := fun H =>\n      ∀ n : ℕ, 0 < n →\n        ∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n          ∀ (x y : Fin n → ℝ), StrictMono x → StrictMono y →\n            (∀ i, x i ∈ X) → (∀ j, y j ∈ Y) →\n              0 ≤ sign * Matrix.det (fun (i j : Fin n) => H (x i + y j))\n    ∀ (F G : ℝ → ℝ), signRegular F → signRegular G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real kernel $K$ on $X\\times Y$ is sign regular of all orders if for every positive integer $m$ there exists a sign $\\varepsilon_m\\in\\{-1,1\\}$ such that",
+      "id": "positive-orders-and-signs",
+      "lean_fragment": "    let signRegular : (ℝ → ℝ) → Prop := fun H =>\n      ∀ n : ℕ, 0 < n →\n        ∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n          ∀ (x y : Fin n → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varepsilon_m\\det\\bigl[K(x_i,y_j)\\bigr]_{i,j=1}^{m}\\geq 0\n$$\nfor every $x_1<\\cdots<x_m$ in $X$ and every $y_1<\\cdots<y_m$ in $Y$.",
+      "id": "ordered-minors",
+      "lean_fragment": "          ∀ (x y : Fin n → ℝ), StrictMono x → StrictMono y →\n            (∀ i, x i ∈ X) → (∀ j, y j ∈ Y) →\n              0 ≤ sign * Matrix.det (fun (i j : Fin n) => H (x i + y j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the Hankel kernels $(x,y)\\mapsto F(x+y)$ and $(x,y)\\mapsto G(x+y)$ are both sign regular of all orders on $X\\times Y$.",
+      "id": "factor-hypotheses",
+      "lean_fragment": "    ∀ (F G : ℝ → ℝ), signRegular F → signRegular G →\n      signRegular (fun t => F t * G t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such choice of sets and functions, is the pointwise product\n$$\n(x,y)\\mapsto F(x+y)G(x+y)\n$$\nalso sign regular of all orders on $X\\times Y$?",
+      "id": "pointwise-product",
+      "lean_fragment": "signRegular (fun t => F t * G t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition writes the closure conjecture using independently ordered row and column samples and one sign for each positive order. It gives the product its own sign at each order.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang state the conjecture in the closing paragraph of Example Eleven. They credit Apoorva Khare with suggesting a possible approximation by Hankel matrices. The paper cites Fallat, Johnson and Sokal for the related matrix result.",
+      "motivation": "The authors used sign regular kernels to study unimodality of ratios. Their gamma ratio example led them to ask whether pointwise multiplication preserves the uniform determinant sign at each order for Hankel kernels.",
+      "statement": "Suppose the Hankel kernels $(x,y)\\mapsto F(x+y)$ and $(x,y)\\mapsto G(x+y)$ are both sign regular of all orders on $X\\times Y$. For every such choice of sets and functions, is the pointwise product\n$$\n(x,y)\\mapsto F(x+y)G(x+y)\n$$\nalso sign regular of all orders on $X\\times Y$?",
+      "title": "Sign regularity of pointwise products of Hankel kernels"
+    },
+    "zh": {
+      "contribution": "Lean 命题用分别严格递增的行列采样来表述闭包猜想。每个正整数阶取一个统一符号，乘积在各阶也可各自选择符号。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 和 Yi Zhang 在例十一末段提出猜想。他们感谢 Apoorva Khare 提出的 Hankel 矩阵逼近思路，并引用 Fallat、Johnson 和 Sokal 的相关矩阵结果。",
+      "motivation": "作者用符号正则核研究比值的单峰性。伽马比值核的例子引出了一个一般问题，即 Hankel 核作逐点乘积后，各阶行列式能否各自继续具有统一的符号。",
+      "statement": "假设 Hankel 核 $(x,y)\\mapsto F(x+y)$ 和 $(x,y)\\mapsto G(x+y)$ 均在 $X\\times Y$ 上对所有阶符号正则。对任意这样的集合和函数，逐点乘积\n$$\n(x,y)\\mapsto F(x+y)G(x+y)\n$$\n是否也在 $X\\times Y$ 上对所有阶符号正则？",
+      "title": "Hankel 核逐点乘积的符号正则性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023600-88BE-SignRegularityOfPointwiseProductsOfHankelKernels",
+  "review_scope": {
+    "boundary_cases": "Only positive orders are tested. Zero minors satisfy the weak inequality for either sign, and an order with too few allowed points imposes no determinant restriction.",
+    "correspondence": {
+      "conclusion": "The pointwise product must satisfy the same all orders predicate. Its sign at an order is chosen for that product and is uniform over both samples.",
+      "correspondence": "The two real sets and two real functions are universally quantified. Strict monotonicity and membership recover the sampling conditions, and the product is formed from function values at the same sum.",
+      "definitions": "Definition Two point One and Equation Three on page three require that one sign choice for each order works for all independently increasing row and column samples. Taking every finite order gives the all orders condition.",
+      "hypotheses": "The two real Hankel kernels are defined on the same Cartesian product of ordered real subsets. Each input independently satisfies sign regularity at every positive order.",
+      "reviewer": "site-review-JCSt6ZRLQklccV5owEAtKRTV7S3IcUndTu7T8PJ4Mss",
+      "scope": "The target formalizes the authors’ general closure assertion in the closing paragraph of Example Eleven. The gamma ratio at the beginning of that example and the matrix theorem cited in the closing paragraph are separate assertions.",
+      "source_statement": "In Section Three, page nine, the closing paragraph of Example Eleven conjectures that a pointwise product of two sign regular Hankel kernels is sign regular in general."
+    },
+    "dependencies": "The mathematical source is Definition Two point One with Equation Three and the closing paragraph of Example Eleven. The Lean statement uses Mathlib for the real numbers, ordered samples and determinants.",
+    "domains": "The source uses real ordered subsets. An arbitrary real function on the set of sums extends to all real numbers, and only sums of allowed samples are evaluated.",
+    "nonvacuity": "Nonempty real subsets and constant positive kernels satisfy the hypotheses. For a one by one evaluation, the determinant is the positive kernel value, which requires the positive sign.",
+    "preparer": "site-publication-3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
+    "reviewer": "site-review-JCSt6ZRLQklccV5owEAtKRTV7S3IcUndTu7T8PJ4Mss",
+    "source_sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a",
+    "target_digest": "64cc6d74710a3e4d2a99f9e9bea22eb65ad536282de9217aa9ff8e7667979b55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Three, page nine, closing paragraph of Example Eleven",
+    "path": "README.md",
+    "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the product conjecture. They credit Apoorva Khare with suggesting a possible approach by approximation.",
+    "revision": "3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
+    "sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a"
+  },
+  "source_digest": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a",
+  "sources": {
+    "README.md": {
+      "sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X Y : Set ℝ),\n    let signRegular : (ℝ → ℝ) → Prop := fun H =>\n      ∀ n : ℕ, 0 < n →\n        ∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧\n          ∀ (x y : Fin n → ℝ), StrictMono x → StrictMono y →\n            (∀ i, x i ∈ X) → (∀ j, y j ∈ Y) →\n              0 ≤ sign * Matrix.det (fun (i j : Fin n) => H (x i + y j))\n    ∀ (F G : ℝ → ℝ), signRegular F → signRegular G →\n      signRegular (fun t => F t * G t)\n",
+    "state": "preparing",
+    "target_digest": "64cc6d74710a3e4d2a99f9e9bea22eb65ad536282de9217aa9ff8e7667979b55"
+  },
+  "target_id": "proposition"
+}
