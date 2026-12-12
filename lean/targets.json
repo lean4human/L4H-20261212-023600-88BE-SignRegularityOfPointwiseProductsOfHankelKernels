@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023600-88BE-SignRegularityOfPointwiseProductsOfHankelKernels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Suppose the Hankel kernels $(x,y)\\mapsto F(x+y)$ and $(x,y)\\mapsto G(x+y)$ are both sign regular of all orders on $X\\times Y$. For every such choice of sets and functions, is the pointwise product\n$$\n(x,y)\\mapsto F(x+y)G(x+y)\n$$\nalso sign regular of all orders on $X\\times Y$?",
+          "title": "Sign regularity of pointwise products of Hankel kernels",
+          "value": "The conjecture asks whether the uniform determinant sign at each order is preserved by pointwise multiplication of Hankel kernels."
+        },
+        "zh": {
+          "statement": "假设 Hankel 核 $(x,y)\\mapsto F(x+y)$ 和 $(x,y)\\mapsto G(x+y)$ 均在 $X\\times Y$ 上对所有阶符号正则。对任意这样的集合和函数，逐点乘积\n$$\n(x,y)\\mapsto F(x+y)G(x+y)\n$$\n是否也在 $X\\times Y$ 上对所有阶符号正则？",
+          "title": "Hankel 核逐点乘积的符号正则性",
+          "value": "这项猜想考察 Hankel 核作逐点乘积后，各阶行列式是否仍分别具有统一的符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova",
+          "Yi Zhang"
+        ],
+        "locator": "Section Three, page nine, closing paragraph of Example Eleven",
+        "path": "README.md",
+        "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the product conjecture. They credit Apoorva Khare with suggesting a possible approach by approximation.",
+        "revision": "3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
+        "sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a"
+      },
+      "state": "preparing",
+      "target_digest": "64cc6d74710a3e4d2a99f9e9bea22eb65ad536282de9217aa9ff8e7667979b55"
+    }
+  }
 }
