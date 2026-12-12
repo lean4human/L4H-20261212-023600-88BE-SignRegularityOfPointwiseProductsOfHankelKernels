@@ -24,6 +24,30 @@
           "value": "这项猜想考察 Hankel 核作逐点乘积后，各阶行列式是否仍分别具有统一的符号。"
         }
       },
+      "review": {
+        "boundary_cases": "Only positive orders are tested. Zero minors satisfy the weak inequality for either sign, and an order with too few allowed points imposes no determinant restriction.",
+        "correspondence": {
+          "conclusion": "The pointwise product must satisfy the same all orders predicate. Its sign at an order is chosen for that product and is uniform over both samples.",
+          "correspondence": "The two real sets and two real functions are universally quantified. Strict monotonicity and membership recover the sampling conditions, and the product is formed from function values at the same sum.",
+          "definitions": "Definition Two point One and Equation Three on page three require that one sign choice for each order works for all independently increasing row and column samples. Taking every finite order gives the all orders condition.",
+          "hypotheses": "The two real Hankel kernels are defined on the same Cartesian product of ordered real subsets. Each input independently satisfies sign regularity at every positive order.",
+          "reviewer": "site-review-JCSt6ZRLQklccV5owEAtKRTV7S3IcUndTu7T8PJ4Mss",
+          "scope": "The target formalizes the authors’ general closure assertion in the closing paragraph of Example Eleven. The gamma ratio at the beginning of that example and the matrix theorem cited in the closing paragraph are separate assertions.",
+          "source_statement": "In Section Three, page nine, the closing paragraph of Example Eleven conjectures that a pointwise product of two sign regular Hankel kernels is sign regular in general."
+        },
+        "dependencies": "The mathematical source is Definition Two point One with Equation Three and the closing paragraph of Example Eleven. The Lean statement uses Mathlib for the real numbers, ordered samples and determinants.",
+        "domains": "The source uses real ordered subsets. An arbitrary real function on the set of sums extends to all real numbers, and only sums of allowed samples are evaluated.",
+        "evidence": {
+          "audit_sha256": "32bbce30afc7abe5e626a86cadcade1b8971b0519bd2cc50fa23dbf44371f001",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33c9d5110c711b07904d93020226520a6abd8872b81c93c99e97fe5ca5547fcf"
+        },
+        "nonvacuity": "Nonempty real subsets and constant positive kernels satisfy the hypotheses. For a one by one evaluation, the determinant is the positive kernel value, which requires the positive sign.",
+        "preparer": "site-publication-3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
+        "reviewer": "site-review-JCSt6ZRLQklccV5owEAtKRTV7S3IcUndTu7T8PJ4Mss",
+        "source_sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a",
+        "target_digest": "64cc6d74710a3e4d2a99f9e9bea22eb65ad536282de9217aa9ff8e7667979b55"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -36,7 +60,7 @@
         "revision": "3fe9cf7337f54a7fb3a27f9162878f75139d18b6",
         "sha256": "154b8b0c4b121b9aacdf347225a2742f3d2900c6e7ad1d922392c0e99fbfff2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64cc6d74710a3e4d2a99f9e9bea22eb65ad536282de9217aa9ff8e7667979b55"
     }
   }
